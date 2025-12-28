@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3 uid="uid://brmmhuvlshujs"]
+
+[ext_resource type="Script" uid="uid://drae8dy012ka2" path="res://scripts/isha.gd" id="1_wwrr0"]
+[ext_resource type="Texture2D" uid="uid://dx13b5uc64nae" path="res://assets/isha_main.png" id="2_fwsmd"]
+[ext_resource type="AudioStream" uid="uid://b6os8ff3hl5xh" path="res://assets/SFX/dirt_1.wav" id="2_jgxjc"]
+[ext_resource type="Texture2D" uid="uid://kuwo30qup8gg" path="res://assets/isha_main_run.png" id="3_fwsmd"]
+[ext_resource type="AudioStream" uid="uid://dduw8syqwy6bh" path="res://assets/SFX/dirt_2.wav" id="5_d5r8e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxhs8"]
+atlas = ExtResource("2_fwsmd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwrr0"]
+atlas = ExtResource("2_fwsmd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwsmd"]
+atlas = ExtResource("3_fwsmd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgxjc"]
+atlas = ExtResource("3_fwsmd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_av7m2"]
+atlas = ExtResource("3_fwsmd")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fwsmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxhs8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwrr0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwsmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgxjc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_av7m2")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jgxjc"]
+radius = 6.0
+height = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_av7m2"]
+radius = 8.0
+
+[node name="Isha" type="CharacterBody2D" groups=["Player"]]
+z_index = 4
+collision_layer = 3
+script = ExtResource("1_wwrr0")
+sfx_jump = ExtResource("2_jgxjc")
+sfx_footsteps = ExtResource("2_jgxjc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["Player"]]
+visibility_layer = 2
+sprite_frames = SubResource("SpriteFrames_fwsmd")
+animation = &"run"
+autoplay = "idle"
+frame_progress = 0.62082255
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 7)
+shape = SubResource("CapsuleShape2D_jgxjc")
+
+[node name="sfx_isha" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_d5r8e")
+bus = &"SFX"
+
+[node name="player_hittbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_hittbox"]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_av7m2")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="player_hittbox" to="." method="_on_player_hittbox_body_entered"]
+[connection signal="body_exited" from="player_hittbox" to="." method="_on_player_hittbox_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://fbe28txwtqhl"]
+
+[ext_resource type="Texture2D" uid="uid://c2w8qp5ljkqac" path="res://assets/gate.png" id="1_l0aq0"]
+[ext_resource type="Script" uid="uid://dvyq00dd8hsem" path="res://scripts/exit.gd" id="1_uyw7u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uyw7u"]
+size = Vector2(16, 32)
+
+[sub_resource type="Animation" id="Animation_uyw7u"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l5n14"]
+_data = {
+&"new_animation": SubResource("Animation_uyw7u")
+}
+
+[node name="Exit" type="StaticBody2D"]
+collision_layer = 4
+script = ExtResource("1_uyw7u")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_l0aq0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_uyw7u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_l5n14")
+}

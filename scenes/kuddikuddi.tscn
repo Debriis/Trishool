@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://x8n1ftgiimim"]
+
+[ext_resource type="Script" uid="uid://bhnr7lqc7x2pv" path="res://scripts/kuddikuddi.gd" id="1_6ji7e"]
+[ext_resource type="Texture2D" uid="uid://bambfk1ey0pc6" path="res://assets/mashroom.png" id="1_xthod"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6ji7e"]
+radius = 5.998248
+height = 25.944065
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2my6e"]
+radius = 7.9999657
+height = 25.99989
+
+[node name="kuddikuddi" type="StaticBody2D"]
+script = ExtResource("1_6ji7e")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_xthod")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 10.000001)
+rotation = -1.5466243
+shape = SubResource("CapsuleShape2D_6ji7e")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -5)
+rotation = -1.5737218
+shape = SubResource("CapsuleShape2D_2my6e")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

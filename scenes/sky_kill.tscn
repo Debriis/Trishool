@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpi2nlcavld58"]
+
+[ext_resource type="Script" uid="uid://s830ou5djtaa" path="res://scripts/sky_kill.gd" id="1_kgr2q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4tt3i"]
+size = Vector2(982, 20)
+
+[node name="SkyKill" type="Area2D"]
+script = ExtResource("1_kgr2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(481, 0)
+shape = SubResource("RectangleShape2D_4tt3i")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

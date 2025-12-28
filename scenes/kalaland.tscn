@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b821n7asqwgnl"]
+
+[ext_resource type="Texture2D" uid="uid://bambfk1ey0pc6" path="res://assets/mashroom.png" id="1_7fnel"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jkt4r"]
+height = 25.99258
+
+[node name="kalaland" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7fnel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7.4503532e-09, -2)
+rotation = -1.5469054
+shape = SubResource("CapsuleShape2D_jkt4r")

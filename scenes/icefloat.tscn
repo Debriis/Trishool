@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dky42cd06bbvq"]
+
+[ext_resource type="Texture2D" uid="uid://f5g5kjakxw75" path="res://assets/Floor Tiles2.png" id="1_qwppn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qwppn"]
+radius = 14.999999
+height = 91.99924
+
+[node name="icefloat" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_qwppn")
+region_enabled = true
+region_rect = Rect2(193, 544, 94, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = -1.5704188
+shape = SubResource("CapsuleShape2D_qwppn")

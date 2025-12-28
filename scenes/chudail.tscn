@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://dijvphb5hrwg"]
+
+[ext_resource type="Script" uid="uid://b2peu3c87pc3q" path="res://scripts/chudail.gd" id="1_6n5t8"]
+[ext_resource type="Texture2D" uid="uid://mmgxwm6dd41c" path="res://assets/Chatpati_chudail.png" id="2_6n5t8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dprvc"]
+atlas = ExtResource("2_6n5t8")
+region = Rect2(0, 0, 32, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhw5i"]
+atlas = ExtResource("2_6n5t8")
+region = Rect2(32, 0, 32, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ggqs"]
+atlas = ExtResource("2_6n5t8")
+region = Rect2(64, 0, 32, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nyabq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dprvc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhw5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ggqs")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c624p"]
+radius = 30.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6n5t8"]
+radius = 8.0
+height = 32.0
+
+[node name="chudail" type="CharacterBody2D"]
+script = ExtResource("1_6n5t8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nyabq")
+autoplay = "default"
+frame = 2
+frame_progress = 0.044614878
+
+[node name="inetractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="inetractionArea"]
+shape = SubResource("CircleShape2D_c624p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 9)
+shape = SubResource("CapsuleShape2D_6n5t8")
+
+[connection signal="body_entered" from="inetractionArea" to="." method="_on_inetraction_area_body_entered"]
+[connection signal="body_exited" from="inetractionArea" to="." method="_on_inetraction_area_body_exited"]

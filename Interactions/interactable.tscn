@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://deybm3sklqu4p"]
+
+[ext_resource type="Script" uid="uid://b18nn5yne73cr" path="res://scripts/interactable.gd" id="1_ii5sf"]
+
+[node name="Interactable" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_ii5sf")

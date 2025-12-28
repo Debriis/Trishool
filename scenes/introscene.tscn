@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3 uid="uid://cufka5xr1fvbd"]
+
+[ext_resource type="Script" uid="uid://dgplyng3fqagk" path="res://scripts/introscene.gd" id="1_dwp24"]
+[ext_resource type="VideoStream" uid="uid://b2wgd6qtg7lr3" path="res://assets/intro_finallllll.ogv" id="2_dwp24"]
+
+[sub_resource type="Animation" id="Animation_akuj0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dwp24"]
+resource_name = "fade_in"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_81cqh"]
+_data = {
+&"RESET": SubResource("Animation_akuj0"),
+&"fade_in": SubResource("Animation_dwp24")
+}
+
+[node name="introscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 14.0
+offset_bottom = 1.0
+script = ExtResource("1_dwp24")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_dwp24")
+autoplay = true
+expand = true
+
+[node name="Fade_transition" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 660.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fade_transition"]
+libraries = {
+&"": SubResource("AnimationLibrary_81cqh")
+}
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

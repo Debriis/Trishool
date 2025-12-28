@@ -1,0 +1,226 @@
+[gd_scene load_steps=22 format=3 uid="uid://c1x1s020lvly5"]
+
+[ext_resource type="Script" uid="uid://bcwof1w8tdweb" path="res://scripts/trishul.gd" id="1_jbnab"]
+[ext_resource type="Texture2D" uid="uid://b7fp18ifxln40" path="res://assets/Trishool.png" id="1_mggch"]
+[ext_resource type="AudioStream" uid="uid://bo8re5qs8kpkw" path="res://assets/SFX/trishhhhhpickupfinale.wav" id="3_fgass"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbnab"]
+atlas = ExtResource("1_mggch")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgass"]
+atlas = ExtResource("1_mggch")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nade6"]
+atlas = ExtResource("1_mggch")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0x460"]
+atlas = ExtResource("1_mggch")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3xcw"]
+atlas = ExtResource("1_mggch")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_task7"]
+atlas = ExtResource("1_mggch")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jnu5"]
+atlas = ExtResource("1_mggch")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8p7g8"]
+atlas = ExtResource("1_mggch")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8t8t"]
+atlas = ExtResource("1_mggch")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xkda"]
+atlas = ExtResource("1_mggch")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egm1r"]
+atlas = ExtResource("1_mggch")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_miq2h"]
+atlas = ExtResource("1_mggch")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mac2"]
+atlas = ExtResource("1_mggch")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iafsh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbnab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgass")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nade6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0x460")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3xcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_task7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jnu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8p7g8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8t8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xkda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egm1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_miq2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mac2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fgass"]
+radius = 21.0
+
+[sub_resource type="Animation" id="Animation_fgass"]
+resource_name = "pickmeup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("trishpickup:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_nade6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("trishpickup:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0x460"]
+_data = {
+&"RESET": SubResource("Animation_nade6"),
+&"pickmeup": SubResource("Animation_fgass")
+}
+
+[node name="trishul" type="Area2D"]
+script = ExtResource("1_jbnab")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_iafsh")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fgass")
+
+[node name="trishpickup" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fgass")
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0x460")
+}
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

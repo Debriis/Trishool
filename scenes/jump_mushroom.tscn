@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://chrl5tf6tsd6a"]
+
+[ext_resource type="Script" uid="uid://cbo5ugk2asa76" path="res://scripts/jump_mushroom.gd" id="1_12aq0"]
+[ext_resource type="Texture2D" uid="uid://bambfk1ey0pc6" path="res://assets/mashroom.png" id="1_y2y44"]
+[ext_resource type="AudioStream" uid="uid://cyquptfqst4pc" path="res://assets/SFX/mushy_jump.wav" id="2_5uysp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3amag"]
+radius = 10.006139
+height = 26.012157
+
+[node name="JumpMushroom" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_12aq0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_y2y44")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+rotation = -1.5485322
+shape = SubResource("CapsuleShape2D_3amag")
+
+[node name="jumpmushie" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_5uysp")
+bus = &"SFX"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_5uysp")
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

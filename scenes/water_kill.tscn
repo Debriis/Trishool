@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://cyo6v4gkeskc0"]
+
+[ext_resource type="Script" uid="uid://bkinrdpsdgxay" path="res://scripts/water_kill.gd" id="1_ypawh"]
+[ext_resource type="Texture2D" uid="uid://doh5q8n1wjbm0" path="res://assets/GandalfHardcore Water Tiles sheet.png" id="2_s3c71"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7kwg2"]
+size = Vector2(390, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8sil"]
+atlas = ExtResource("2_s3c71")
+region = Rect2(0, 0, 160, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6v4w"]
+atlas = ExtResource("2_s3c71")
+region = Rect2(0, 64, 160, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdq7u"]
+atlas = ExtResource("2_s3c71")
+region = Rect2(0, 128, 160, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8yqx4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8sil")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6v4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdq7u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="water_kill" type="Area2D"]
+script = ExtResource("1_ypawh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12, 36.5)
+shape = SubResource("RectangleShape2D_7kwg2")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(13, 7)
+scale = Vector2(2.5, 2.62)
+sprite_frames = SubResource("SpriteFrames_8yqx4")
+autoplay = "default"
+frame = 2
+frame_progress = 0.8753389
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

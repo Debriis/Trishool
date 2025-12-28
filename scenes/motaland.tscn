@@ -1,0 +1,132 @@
+[gd_scene load_steps=19 format=3 uid="uid://bpbh67jjxpiii"]
+
+[ext_resource type="Script" uid="uid://b58ijtt20txof" path="res://scripts/motaland.gd" id="1_3cear"]
+[ext_resource type="Texture2D" uid="uid://dp5wfo4dy3sif" path="res://assets/deadmota.png" id="1_wpitm"]
+[ext_resource type="Texture2D" uid="uid://ca1g7kdvgodpo" path="res://assets/eyeball.png" id="2_3cear"]
+[ext_resource type="Texture2D" uid="uid://d1wcs8hq55w5v" path="res://assets/runnning mota.png" id="3_q3dlk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbecb"]
+atlas = ExtResource("1_wpitm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y47m3"]
+atlas = ExtResource("1_wpitm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag88r"]
+atlas = ExtResource("1_wpitm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4yxk"]
+atlas = ExtResource("1_wpitm")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lggwl"]
+atlas = ExtResource("1_wpitm")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwqd2"]
+atlas = ExtResource("2_3cear")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rug3y"]
+atlas = ExtResource("2_3cear")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb4iq"]
+atlas = ExtResource("3_q3dlk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekq7e"]
+atlas = ExtResource("3_q3dlk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1e3h"]
+atlas = ExtResource("3_q3dlk")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ysw1m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbecb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y47m3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag88r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4yxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lggwl")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwqd2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rug3y")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb4iq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekq7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1e3h")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xphsl"]
+radius = 108.01852
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q3dlk"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3cear"]
+radius = 16.0
+
+[node name="Motaland" type="CharacterBody2D"]
+script = ExtResource("1_3cear")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ysw1m")
+animation = &"idle"
+frame_progress = 0.5206173
+offset = Vector2(0, -15)
+
+[node name="detection area" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection area"]
+shape = SubResource("CircleShape2D_xphsl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -13)
+shape = SubResource("CircleShape2D_q3dlk")
+
+[node name="enemy_hittbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_hittbox"]
+position = Vector2(1, -13)
+shape = SubResource("CircleShape2D_3cear")
+
+[connection signal="body_entered" from="detection area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection area" to="." method="_on_detection_area_body_exited"]
